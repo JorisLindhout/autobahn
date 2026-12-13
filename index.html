@@ -50,14 +50,22 @@
       "applicationCategory": "Game"
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F58SG2JQXW"></script>
+  <!-- Google tag (gtag.js) — skipped on localhost -->
   <script>
+    (function () {
+      var host = location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1') return;
+      var id = 'G-F58SG2JQXW';
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
       gtag('js', new Date());
-
-      gtag('config', 'G-F58SG2JQXW');
+      gtag('config', id);
+      var el = document.createElement('script');
+      el.async = true;
+      el.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(el);
+    })();
   </script>
 
   <title>Autobahn</title>
